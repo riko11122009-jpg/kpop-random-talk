@@ -119,7 +119,7 @@ function tryMatch(info) {
   for (const other of clients.values()) {
     if (other.id === info.id || other.state !== "waiting") continue;
     if (other.clientKey === info.clientKey) continue;
-    if (info.lastPartnerClientKey && other.clientKey === info.lastPartnerClientKey) continue;
+    if (!broadened && info.lastPartnerClientKey && other.clientKey === info.lastPartnerClientKey) continue;
     if (!broadened && other.theme !== info.theme) continue;
     if (!best || other.waitingSince < best.waitingSince) best = other;
   }
